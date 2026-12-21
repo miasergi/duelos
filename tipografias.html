@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tipografías · Duelos Pokémon</title>
+<style>
+@font-face { font-family: 'Lilita One'; src: url('/fuentes/lilita-one-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-weight: 600; src: url('/fuentes/fredoka-latin-600.woff2') format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-weight: 400; src: url('/fuentes/fredoka-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 700; src: url('/fuentes/baloo-2-latin-700.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 500; src: url('/fuentes/baloo-2-latin-500.woff2') format('woff2'); }
+@font-face { font-family: 'Russo One'; src: url('/fuentes/russo-one-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 600; src: url('/fuentes/pixelify-sans-latin-600.woff2') format('woff2'); }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 400; src: url('/fuentes/pixelify-sans-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Grenze Gotisch'; font-weight: 800; src: url('/fuentes/grenze-gotisch-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya'; font-weight: 800; src: url('/fuentes/alegreya-latin.woff2') format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, sans-serif; color: #e8ecf8; background: linear-gradient(#05060fd9, #05060ff2), url('/ui/fondo.webp') center / cover fixed #05060f; padding: 28px clamp(14px, 4vw, 48px) 60px; }
+h1 { font-size: 22px; font-weight: 700; } h1 + p { color: #aab4d0; margin: 6px 0 26px; max-width: 70ch; line-height: 1.5; }
+.op { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px 34px; align-items: center; padding: 22px 24px; margin-bottom: 18px; border-radius: 14px; background: #0b1024cc; box-shadow: inset 0 0 0 1px #ffffff1f; }
+.op header { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.op header b { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #ffd84a; }
+.op header span { color: #aab4d0; font-size: 14px; }
+.op header a { margin-left: auto; color: #05060f; background: #ffd84a; font-weight: 700; font-size: 14px; text-decoration: none; padding: 7px 14px; border-radius: 99px; }
+.titulo { font-family: var(--f); font-weight: var(--w); font-size: clamp(38px, 6vw, 72px); line-height: .95; color: #ffd84a; -webkit-text-stroke: 2px #1c3f9e; paint-order: stroke fill; text-shadow: 0 5px 0 #0c1c52, 0 0 30px #3a6cff66; }
+.sub { font-family: var(--f); font-weight: var(--w); font-size: clamp(15px, 1.8vw, 21px); color: #fff; margin-top: 10px; letter-spacing: .04em; }
+.fila { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn { font-family: var(--f); font-weight: var(--w); font-size: 19px; color: #2a1c00; background: linear-gradient(#ffe98a, #f0a90f); padding: 9px 20px 8px; border-radius: 10px; box-shadow: 0 3px 0 #7a5200; }
+.btn.r { color: #fff; background: linear-gradient(#ff6b7d, #c81e3a); box-shadow: 0 3px 0 #6b0b1c; }
+.num { font-family: var(--f); font-weight: var(--w); font-size: 30px; color: #fff; align-self: center; margin-left: 8px; }
+.cartas { display: flex; gap: 14px; justify-content: center; }
+.carta { width: 172px; padding: 8px; border-radius: 9px; color: #17131f; box-shadow: inset 0 0 0 2px #0b0914, 0 6px 14px #000c; display: flex; flex-direction: column; gap: 5px; }
+.carta .cab { display: flex; justify-content: space-between; align-items: center; background: #ffffffd9; border-radius: 4px; padding: 3px 5px 2px 7px; box-shadow: inset 0 0 0 1px #0b091499; }
+.carta .nom { font-family: var(--f); font-weight: var(--w); font-size: 21px; line-height: 1.05; white-space: nowrap; }
+.carta .en { font-family: var(--f); font-weight: var(--w); font-size: 15px; color: #2a1c00; background: radial-gradient(circle at 35% 30%, #fff3a8, #f0a90f 60%, #b06a00); border-radius: 99px; padding: 2px 8px 1px; box-shadow: 0 0 0 1px #0b0914; }
+.carta .tipo { gap: 6px; white-space: nowrap; overflow: hidden; font-family: var(--f); font-weight: var(--w); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px #000; display: flex; justify-content: space-between; }
+.carta .arte { aspect-ratio: 1.15; border-radius: 3px; box-shadow: inset 0 0 0 2px #0b0914; background-size: cover; background-position: center; display: grid; place-items: center; }
+.carta .arte img { width: 86%; filter: drop-shadow(0 4px 4px #0009); }
+.carta .txt { font-family: var(--ft, var(--f)); font-weight: var(--wt, 400); font-size: 12.5px; line-height: 1.3; background: #f6f0dd; padding: 5px 7px; box-shadow: inset 0 0 0 1px #0b0914; min-height: 52px; }
+.carta .cif { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-family: var(--f); font-weight: var(--w); font-size: 20px; text-align: center; }
+.carta .cif span { background: #1b1826; color: #ffe9a6; border-radius: 3px; } .carta .cif span + span { background: #f6f0dd; color: #17131f; }
+@media (max-width: 760px) { .op { grid-template-columns: 1fr; } .carta { width: 150px; } }
+</style>
+</head>
+<body>
+<h1>Cinco tipografías para Duelos Pokémon</h1>
+<p>Cada bloque enseña la misma portada, botones, cifras y dos cartas con una letra distinta. El botón «Verla en el juego» abre el juego entero con esa letra en títulos y nombres, sin guardar nada: es solo para comparar. La última fila es la que hay ahora.</p>
+<script>
+const OPC = [
+  ['lilita', 'Lilita One', 400, 'Gruesa y redondeada, de logotipo de videojuego. La más «caja de juego de cartas».', null],
+  ['fredoka', 'Fredoka', 600, 'Redonda y amable, muy legible en pequeño. Tiene peso fino para los textos de carta.', ['Fredoka', 400]],
+  ['baloo', 'Baloo 2', 700, 'Rotunda y con carácter, algo más estrecha: caben mejor los nombres largos.', ['Baloo 2', 500]],
+  ['russo', 'Russo One', 400, 'Técnica y cuadrada, de Pokédex y marcador deportivo. La más seria.', null],
+  ['pixelify', 'Pixelify Sans', 600, 'De píxel, como los juegos de Game Boy y DS. La más nostálgica; cansa más en textos largos.', ['Pixelify Sans', 400]],
+  ['', 'Grenze Gotisch + Alegreya', 800, 'La que hay ahora (heredada de Urdimbre): gótica en el título y serif en las cartas.', null],
+];
+const carta = (nom, en, tipo, t2, dex, txt, a, d, c1, c2) => `<div class="carta" style="background:linear-gradient(118deg, ${c1} 0 44%, ${c2} 56%)"><div class="cab"><span class="nom">${nom}</span><span class="en">⚡${en}</span></div><div class="tipo"><span>Pokémon</span><span>${tipo}</span></div><div class="arte" style="background-image:url('/ui/tipos/${t2}.webp')"><img src="/cartas/pk-${dex}.webp" alt=""></div><div class="txt">${txt}</div><div class="cif"><span>${a}</span><span>${d}</span></div></div>`;
+for (const [id, nombre, w, nota, texto] of OPC) {
+  const f = id ? `'${nombre}'` : `'Grenze Gotisch'`;
+  const s = document.createElement('section');
+  s.className = 'op';
+  s.style.cssText = `--f:${f}, system-ui; --w:${w};` + (texto ? `--ft:'${texto[0]}'; --wt:${texto[1]};` : id ? `--ft:system-ui; --wt:400;` : `--ft:'Alegreya', serif; --wt:400;`);
+  s.innerHTML = `<header><b>${id ? OPC.findIndex((o) => o[0] === id) + 1 : 'Ahora'}</b><strong>${nombre}</strong><span>${nota}</span>${id ? `<a href="/?letra=${id}" target="_blank">Verla en el juego</a>` : ''}</header>
+  <div><div class="titulo">Duelos Pokémon</div><div class="sub">Juego de cartas · Kanto · Aventura · Torres</div>
+  <div class="fila"><span class="btn r">Aventura</span><span class="btn">Duelo rápido</span><span class="btn">Tienda</span><span class="num">0123456789</span></div></div>
+  <div class="cartas" ${id ? '' : `style="--f:'Alegreya', serif"`}>${carta('Charizard', 6, 'Fuego · Volador', 'fuego', '006', 'Vuela. Al entrar, hace 2 de daño a un Pokémon rival.', 6, 5, '#e0562a', '#8f86e0')}${carta('Jigglypuff', 2, 'Normal · Hada', 'hada', '039', 'Canto: agota a un Pokémon rival hasta su próximo turno.', 1, 3, '#a39f7c', '#e08fbb')}</div>`;
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

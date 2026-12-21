@@ -1,0 +1,18 @@
+{
+  "name": "Duelos Pokémon",
+  "short_name": "Duelos",
+  "description": "Duelos de cartas: el mismo juego y la misma partida en el PC y en el móvil.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0914",
+  "theme_color": "#0b0914",
+  "icons": [
+    { "src": "icono-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
