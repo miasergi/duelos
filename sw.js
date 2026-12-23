@@ -1,8 +1,10 @@
 // Vigilante de Duelos Pokémon: hace el juego instalable y que se pueda abrir sin conexión, sin que se quede viejo.
 //  · la página (index.html) y version.json: siempre de la red; la copia guardada solo si no hay conexión
 //  · /assets/ (código, con sello en el nombre): lo guardado vale para siempre; se borra el de versiones anteriores
-//  · lo demás (ilustraciones, fuentes): lo guardado al momento, y por detrás se mira si ha cambiado
+//  · lo demás (ilustraciones, fuentes): lo guardado al momento, y por detrás se mira si ha cambiado, pero solo si
+//    la copia tiene más de medio día: así no se vuelven a pedir cientos de cartas cada vez que se abre la colección
 const CAJA = 'duelos-1';
+const FRESCO = 12 * 3600e3;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -33,6 +35,7 @@ async function guardado(req) {
 async function guardadoYMirar(req, e) {
   const caja = await caches.open(CAJA);
   const hay = await caja.match(req);
+  if (hay && Date.now() - Date.parse(hay.headers.get('date') ?? '') < FRESCO) return hay;
   const red = fetch(req)
     .then((r) => (r.ok && caja.put(req, r.clone()), r))
     .catch(() => null);
